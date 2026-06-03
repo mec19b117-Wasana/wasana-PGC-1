@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 48.6, "left": 143.4, "attrs": {} },
+    {
+      "type": "wokwi-ili9341",
+      "id": "lcd1",
+      "top": -235.1,
+      "left": -325.2,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-analog-joystick",
+      "id": "joystick1",
+      "top": -3.1,
+      "left": -312.5,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -170.4,
+      "left": -94.2,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn1",
+      "top": 103.4,
+      "left": -355.2,
+      "attrs": { "color": "green", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "lcd1:CS", "uno:10", "green", [ "v38.4", "h220.8", "v-172.8", "h201.6" ] ],
+    [ "lcd1:D/C", "uno:9", "green", [ "v19.2", "h192", "v-163.2", "h211.2" ] ],
+    [ "lcd1:RST", "uno:8", "green", [ "v57.6", "h182.4", "v-220.8", "h240" ] ],
+    [ "joystick1:VERT", "uno:A0", "green", [ "v28.8", "h182.4" ] ],
+    [ "joystick1:HORZ", "uno:A1", "green", [ "v9.6", "h268.8" ] ],
+    [ "bz1:2", "uno:7", "green", [ "v105.6", "h287.6" ] ],
+    [ "lcd1:MOSI", "uno:11", "green", [ "v86.4", "h297.59", "v-201.6", "h57.6" ] ],
+    [ "lcd1:SCK", "uno:13", "green", [ "v67.2", "h124.79", "v-278.4", "h172.8" ] ],
+    [ "joystick1:GND", "uno:GND.3", "black", [ "v57.6", "h345.6" ] ],
+    [ "lcd1:VCC", "uno:5V", "red", [ "v134.4", "h432" ] ],
+    [ "bz1:1", "uno:GND.3", "green", [ "v547.2", "h134.4" ] ],
+    [ "joystick1:VCC", "uno:5V", "red", [ "v57.6", "h19.2" ] ],
+    [ "lcd1:GND", "uno:GND.2", "black", [ "v115.2", "h259.2", "v76.8", "h172.8" ] ],
+    [ "btn1:2.l", "joystick1:SEL", "green", [ "h-9.6", "v48.4", "h144" ] ],
+    [ "btn1:2.r", "uno:2", "green", [ "h0.8", "v163.6", "h691.2" ] ]
+  ],
+  "dependencies": {}
+}
